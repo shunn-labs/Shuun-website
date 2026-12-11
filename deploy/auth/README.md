@@ -52,9 +52,11 @@ covers all of them. Only Google accounts listed in `emails.txt` get in.
 
 ## Day to day
 
-- **Add or remove a person**: edit `/srv/stacks/auth/emails.txt` (oauth2-proxy
-  reloads it). While the consent screen is in Testing mode, also add them as a
-  Test user in Google Cloud.
+- **Add or remove a person**: edit `/srv/stacks/auth/emails.txt`, then
+  `stack restart auth`. oauth2-proxy watches the file, but editors that save by
+  replacing the file aren't seen through the bind mount, so restart to be sure.
+  While the consent screen is in Testing mode, also add them as a Test user in
+  Google Cloud.
 - **Sign everyone out**: change `OAUTH2_PROXY_COOKIE_SECRET` and
   `stack compose auth up -d`.
 - **Check it**: `curl -s -o /dev/null -w '%{http_code}\n' https://auth.shunnlabs.in/oauth2/auth`
