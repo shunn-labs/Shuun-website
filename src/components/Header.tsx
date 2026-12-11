@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { navItems } from "../data/nav";
 import { useLockBodyScroll } from "../hooks/useLockBodyScroll";
 import { AnnouncementBar } from "./AnnouncementBar";
-import { CloseIcon, MenuIcon } from "./icons/Icons";
+import { CloseIcon, LockIcon, MenuIcon } from "./icons/Icons";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -73,8 +73,9 @@ export function Header() {
           <div className="hidden items-center gap-2 lg:flex">
             <Link
               to="/apps"
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-fg-on-paper-muted transition-colors hover:text-fg-on-paper"
+              className="inline-flex items-center gap-1.5 rounded-full border border-fg-on-paper/20 px-4 py-2 text-sm font-semibold text-fg-on-paper transition-colors hover:border-leaf hover:text-leaf"
             >
+              <LockIcon className="h-4 w-4" />
               Apps
             </Link>
             <Link
@@ -120,19 +121,18 @@ export function Header() {
                   </a>
                 </li>
               ))}
-              <li className="py-3">
-                <Link
-                  to="/apps"
-                  className="text-base font-medium text-fg-on-paper"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Apps
-                </Link>
-              </li>
             </ul>
             <Link
+              to="/apps"
+              className="mt-6 flex items-center justify-center gap-1.5 rounded-full border border-fg-on-paper/20 px-4 py-3 text-sm font-semibold text-fg-on-paper"
+              onClick={() => setMobileOpen(false)}
+            >
+              <LockIcon className="h-4 w-4" />
+              Apps
+            </Link>
+            <Link
               to="/invest"
-              className="mt-6 block rounded-full bg-leaf px-4 py-3 text-center text-sm font-semibold text-leaf-ink"
+              className="mt-3 block rounded-full bg-leaf px-4 py-3 text-center text-sm font-semibold text-leaf-ink"
               onClick={() => setMobileOpen(false)}
             >
               Invest in us
