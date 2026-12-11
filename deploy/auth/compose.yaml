@@ -1,0 +1,36 @@
+# Shared Google sign-in for *.shunnlabs.in (oauth2-proxy).
+# Lives on the VPS at /srv/stacks/auth; Caddy reaches it on 127.0.0.1:4180.
+# Setup: see README.md in this folder.
+name: auth
+services:
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.7.1
+    container_name: auth-oauth2-proxy
+    restart: unless-stopped
+    env_file: [.env] # OAUTH2_PROXY_CLIENT_ID / _CLIENT_SECRET / _COOKIE_SECRET
+    ports:
+      - "127.0.0.1:${HOST_PORT:-4180}:4180" # only Caddy reaches it
+    volumes:
+      - ./emails.txt:/etc/oauth2-proxy/emails.txt:ro
+    command:
+      - --http-address=0.0.0.0:4180
+      - --provider=google
+      - --redirect-url=https://auth.shunnlabs.in/oauth2/callback
+      # Who may sign in: only the addresses in emails.txt.
+      - --authenticated-emails-file=/etc/oauth2-proxy/emails.txt
+      - --email-domain=*
+      # One cookie for every *.shunnlabs.in site = single sign-on.
+      - --cookie-name=_shunn_sso
+      - --cookie-domain=.shunnlabs.in
+      - --cookie-secure=true
+      - --cookie-samesite=lax
+      - --cookie-expire=168h
+      - --cookie-refresh=1h
+      # After sign-in / sign-out, only ever redirect back to our own sites.
+      - --whitelist-domain=.shunnlabs.in
+      # Caddy does the proxying; oauth2-proxy only answers /oauth2/auth.
+      - --reverse-proxy=true
+      - --upstream=static://202
+      - --set-xauthrequest=true
+      - --skip-provider-button=true
+      - --silence-ping-logging=true

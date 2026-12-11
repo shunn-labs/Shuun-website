@@ -53,7 +53,7 @@ export function Footer() {
             © {new Date().getFullYear()} Shunn Labs
           </p>
           <p className="font-mono text-[11px] tracking-wide text-fg-on-paper-muted">
-            www.shunnlabs.com
+            shunnlabs.in
           </p>
         </div>
       </div>
