@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const DEFAULT_TITLE = "Shunn Labs — Robotics & AI for Reforestation";
+const DEFAULT_TITLE = "Shunn Labs — Environment Restoration using Robotics & AI";
 
 /**
  * Set the document title for the lifetime of a page.

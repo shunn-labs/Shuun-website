@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom'
 import { ArrowRightIcon, PlayIcon } from './icons/Icons'
 
 const PROOF = [
-  { value: '3 systems', label: 'drone, robodog and AI brain in development' },
-  { value: 'Ground-level', label: 'sapling planting, not seed scattering' },
-  { value: '2', label: 'forest departments have issued letters of intent' },
+  { value: 'Per-tree', label: 'species, height, DBH and biomass for every tree' },
+  { value: 'CCTS & Verra', label: 'compatible, audit-ready carbon reports' },
+  { value: '2 LOIs', label: 'from DFOs in Rourkela and Nabarangpur' },
 ]
+
+const RECOGNITION = ['Incubated at FTBI, NIT Rourkela', 'DPIIT-recognised startup']
 
 const FILM = {
   src: '/videos/shuun-labs-film.mp4',
@@ -38,19 +40,19 @@ export function Hero() {
       <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
         <p className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.18em] text-leaf uppercase">
           <span className="h-1.5 w-1.5 rounded-full bg-leaf animate-pulse-dot" />
-          Project Punarvan · In development
+          Environment restoration using robotics and AI
         </p>
 
         <h1 className="mt-7 max-w-4xl text-[clamp(2.5rem,6.2vw,5rem)] font-semibold text-fg-on-paper">
-          Building the robots that will{' '}
-          <span className="text-gradient-leaf">bring our forests back.</span>
+          Every tree, measured.{' '}
+          <span className="text-gradient-leaf">Every carbon credit, verifiable.</span>
         </h1>
 
         <div className="mt-9 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <p className="max-w-xl text-lg leading-relaxed text-fg-on-paper-muted sm:text-xl">
-            We&apos;re developing an autonomous drone, a quadruped robot and an agentic AI
-            brain to plant, monitor and restore forests across hills, dense forest floor and
-            riverbanks — terrain too difficult, dangerous or costly for manual labour.
+            Sharabh is an autonomous drone that turns any plot into a verifiable carbon
+            report — an affordable, accurate per-tree dMRV tool for carbon projects, forest
+            departments and plantation programmes.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -114,6 +116,18 @@ export function Hero() {
             </div>
           ))}
         </dl>
+
+        <ul
+          aria-label="Recognition"
+          className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tracking-wide text-fg-on-paper-muted uppercase"
+        >
+          {RECOGNITION.map((item) => (
+            <li key={item} className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-leaf" />
+              {item}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
