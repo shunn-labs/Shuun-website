@@ -70,12 +70,20 @@ export function Header() {
             </ul>
           </nav>
 
-          <Link
-            to="/invest"
-            className="hidden rounded-full bg-leaf px-4 py-2 text-sm font-semibold text-leaf-ink transition-colors hover:bg-leaf-strong lg:block"
-          >
-            Invest in us
-          </Link>
+          <div className="hidden items-center gap-2 lg:flex">
+            <Link
+              to="/apps"
+              className="rounded-full px-3.5 py-2 text-sm font-medium text-fg-on-paper-muted transition-colors hover:text-fg-on-paper"
+            >
+              Apps
+            </Link>
+            <Link
+              to="/invest"
+              className="rounded-full bg-leaf px-4 py-2 text-sm font-semibold text-leaf-ink transition-colors hover:bg-leaf-strong"
+            >
+              Invest in us
+            </Link>
+          </div>
 
           <button
             type="button"
@@ -112,6 +120,15 @@ export function Header() {
                   </a>
                 </li>
               ))}
+              <li className="py-3">
+                <Link
+                  to="/apps"
+                  className="text-base font-medium text-fg-on-paper"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Apps
+                </Link>
+              </li>
             </ul>
             <Link
               to="/invest"

@@ -1,0 +1,35 @@
+# Install as /srv/stacks/_proxy/50-auth.caddy, then: stack proxy reload
+# The sign-in service itself: Google redirects back here, and the website's
+# /apps page asks /oauth2/userinfo who is signed in (cross-origin, so CORS).
+auth.shunnlabs.in {
+	encode zstd gzip
+
+	@userinfo_cors {
+		path /oauth2/userinfo
+		header Origin https://shunnlabs.in
+	}
+	@userinfo_cors_www {
+		path /oauth2/userinfo
+		header Origin https://www.shunnlabs.in
+	}
+	header @userinfo_cors {
+		Access-Control-Allow-Origin https://shunnlabs.in
+		Access-Control-Allow-Credentials true
+		Vary Origin
+	}
+	header @userinfo_cors_www {
+		Access-Control-Allow-Origin https://www.shunnlabs.in
+		Access-Control-Allow-Credentials true
+		Vary Origin
+	}
+
+	handle /oauth2/* {
+		reverse_proxy 127.0.0.1:4180 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	# Anything else on auth.shunnlabs.in goes to the website's apps page.
+	handle {
+		redir https://shunnlabs.in/apps
+	}
+}

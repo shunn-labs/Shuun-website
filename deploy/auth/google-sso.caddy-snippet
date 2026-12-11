@@ -1,0 +1,30 @@
+# Install as /srv/stacks/_proxy/.google-sso (the leading dot keeps the
+# proxy's NN-*.caddy glob from loading it as a site of its own).
+#
+# Use inside a site block, before its reverse_proxy:
+#     import /srv/stacks/_proxy/.google-sso
+# Every request is checked with oauth2-proxy; anyone not signed in (or not
+# in emails.txt) is sent to Google and then back to the page they asked for.
+# The signed-in identity reaches the app as X-Auth-Request-Email / -User.
+#
+# Left open: /oauth2/* (oauth2-proxy's own endpoints, e.g. sign_out) and
+# /api/health (uptime checks and deploy scripts; it returns no data).
+
+@sso_protected not path /oauth2/* /api/health
+
+forward_auth @sso_protected 127.0.0.1:4180 {
+	uri /oauth2/auth
+	header_up X-Real-IP {remote_host}
+	copy_headers X-Auth-Request-User X-Auth-Request-Email
+
+	@unauthorized status 401
+	handle_response @unauthorized {
+		redir https://auth.shunnlabs.in/oauth2/start?rd={scheme}://{host}{uri} 302
+	}
+}
+
+handle /oauth2/* {
+	reverse_proxy 127.0.0.1:4180 {
+		header_up X-Real-IP {remote_host}
+	}
+}

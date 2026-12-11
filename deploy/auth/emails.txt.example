@@ -1,0 +1,4 @@
+# Copy to /srv/stacks/auth/emails.txt — one Google account per line.
+# After editing: stack restart auth
+you@gmail.com
+test.user@gmail.com
