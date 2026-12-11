@@ -16,8 +16,8 @@ Scripts: `npm run dev` · `npm run build` (typechecks first) · `npm run lint`
 
 | Path | What it is |
 | --- | --- |
-| `/` | Landing page — problem, solution, why us, team, contact |
-| `/invest` | Investor page — demo video and contact |
+| `/` | Landing page — problem, solution, offerings, team, contact |
+| `/invest` | Investor page — traction, business plan, demo video |
 
 ## Layout
 

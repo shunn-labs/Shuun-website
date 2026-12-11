@@ -1,5 +1,24 @@
+import type { ReactNode } from 'react'
 import { team } from '../data/team'
 import { Reveal } from './Reveal'
+
+const cardClass =
+  'leaf-card group flex h-full flex-col overflow-hidden rounded-2xl border border-fg-on-paper/10 bg-paper-raised'
+
+function CardShell({ href, name, children }: { href?: string; name: string; children: ReactNode }) {
+  if (!href) return <div className={cardClass}>{children}</div>
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} on LinkedIn (opens in a new tab)`}
+      className={`${cardClass} transition-colors hover:border-leaf/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf`}
+    >
+      {children}
+    </a>
+  )
+}
 
 export function TeamSection() {
   return (
@@ -25,9 +44,11 @@ export function TeamSection() {
               key={member.name}
               as="li"
               delay={i * 80}
-              className="w-full max-w-[18rem] sm:w-[calc((100%-2.5rem)/3)]"
+              className="w-full max-w-[18rem] sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-5rem)/5)]"
             >
-              <div className="leaf-card group flex h-full flex-col overflow-hidden rounded-2xl border border-fg-on-paper/10 bg-paper-raised">
+              {/* With a LinkedIn profile the whole card is the link; without
+                  one it stays a plain card. */}
+              <CardShell href={member.linkedin} name={member.name}>
                 {member.photo ? (
                   <img
                     src={member.photo}
@@ -48,10 +69,15 @@ export function TeamSection() {
                 <div className="flex flex-1 flex-col border-t border-fg-on-paper/8 p-5 text-center">
                   <p className="text-base font-semibold text-fg-on-paper">{member.name}</p>
                   <p className="mt-1 font-mono text-[11px] tracking-wide text-leaf uppercase">
-                    {member.role}
+                    {member.label}
                   </p>
+                  {member.background && (
+                    <p className="mt-2 text-xs leading-relaxed text-fg-on-paper-muted">
+                      {member.background}
+                    </p>
+                  )}
                 </div>
-              </div>
+              </CardShell>
             </Reveal>
           ))}
         </ul>

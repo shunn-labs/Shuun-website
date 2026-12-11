@@ -2,10 +2,9 @@ import { Reveal } from './Reveal'
 import { ArrowRightIcon } from './icons/Icons'
 
 const audiences = [
-  'Government forest departments',
-  'NGOs running plantation programmes',
-  'CSR-funded green drives',
-  'Carbon credit project developers',
+  'Carbon project developers',
+  'Government forest departments (CAMPA)',
+  'NGO / CSR plantation programmes',
 ]
 
 export function ContactSection() {
@@ -24,11 +23,11 @@ export function ContactSection() {
                   05 — Contact us
                 </p>
                 <h2 className="mt-5 max-w-xl text-[clamp(1.9rem,4vw,3rem)] font-semibold text-fg-on-paper">
-                  Tell us about the land you want restored.
+                  Tell us about the plantation you need verified.
                 </h2>
                 <p className="mt-5 max-w-md text-base leading-relaxed text-fg-on-paper-muted">
-                  We&apos;re looking for early partners to shape Project Punarvan as we build
-                  it — especially sites on terrain that is hard to reach.
+                  We&apos;re working with early partners to validate Sharabh on real
+                  plantations — from baseline surveys to multi-year monitoring.
                 </p>
                 <a
                   href="mailto:000shuun@gmail.com"

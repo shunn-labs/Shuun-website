@@ -2,61 +2,34 @@ import { Reveal } from './Reveal'
 
 const steps = [
   {
-    title: 'Map',
-    aside: 'from the air',
-    body: 'Sharabh will survey the target area, detect terrain and obstacles, and flag the spots worth planting.',
+    title: 'Autonomous data capture',
+    aside: 'in the air',
+    body: 'Sharabh autonomously plans and executes missions to capture high-resolution RGB, depth, multispectral and LiDAR data across the entire project area.',
   },
   {
-    title: 'Decide',
-    aside: 'the plan',
-    body: 'Nandi will process the map and plan the task sequence and the optimal planting pattern.',
+    title: 'Per-tree intelligence',
+    aside: 'every tree measured',
+    body: 'Captured data is processed to measure individual trees — species, height, DBH and biomass — while developing allometric equations for native Indian tree species.',
   },
   {
-    title: 'Execute',
-    aside: 'on the ground',
-    body: 'Bhairav will walk to each spot, drill, plant the sapling and report completion.',
-  },
-  {
-    title: 'Monitor',
-    aside: 'after planting',
-    body: 'Sharabh and Bhairav will keep tracking growth and health long after the sapling is in the ground.',
+    title: 'Audit-ready carbon reports',
+    aside: 'CCTS & Verra',
+    body: 'Our proprietary allometric models convert per-tree data into carbon estimates and generate standardised reports compatible with CCTS and Verra reporting requirements.',
   },
 ]
 
-const systems = [
-  {
-    name: 'Sharabh',
-    kind: 'The drone',
-    tagline: 'Eyes in the sky',
-    capabilities: [
-      'Aerial mapping and terrain scanning',
-      'Detection of rocks, water bodies, vegetation and wildlife',
-      'Planting-spot selection from soil, slope and sunlight',
-      'Multispectral imagery for NDVI and vegetation health',
-    ],
-  },
-  {
-    name: 'Bhairav',
-    kind: 'The robodog',
-    tagline: 'Ground executor',
-    capabilities: [
-      'Designed for hills, dense forest floor and riverbanks',
-      'Ground inspection and soil drilling',
-      'Sapling planting and pick-and-place',
-      'Real-time execution of Nandi’s tasks',
-    ],
-  },
-  {
-    name: 'Nandi',
-    kind: 'The AI brain',
-    tagline: 'Agentic orchestrator',
-    capabilities: [
-      'Coordination of Sharabh’s maps with Bhairav’s work',
-      'Site, species and planting-density planning',
-      'Tree count, height, biomass and CO₂ estimates',
-      'Disease and deforestation-risk early warnings',
-    ],
-  },
+const sensors = ['RGB camera', 'Depth camera', 'Multispectral camera', 'LiDAR']
+
+const features = [
+  'Per-tree GPS',
+  'Height',
+  'DBH',
+  'Crown segmentation',
+  'Species',
+  'Biomass',
+  'Stocking index',
+  'Canopy height & change detection',
+  'NDVI / NDRE trends',
 ]
 
 export function SolutionSection() {
@@ -68,25 +41,19 @@ export function SolutionSection() {
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <Reveal>
           <p className="font-mono text-[11px] tracking-[0.18em] text-leaf uppercase">
-            02 — Project Punarvan
+            02 — The solution
           </p>
           <h2 className="mt-5 max-w-3xl text-[clamp(2rem,4.4vw,3.25rem)] font-semibold text-fg-on-paper">
-            One fleet to map, plant and watch the forest grow.
+            Sharabh — an autonomous drone that turns any plot into a verifiable carbon report.
           </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-on-paper-muted">
-            We&apos;re developing autonomous robotics and agentic AI for large-scale tree
-            plantation, reforestation and forest-health monitoring — a drone to survey from
-            the air, a robot to plant on the ground, and a brain designed to coordinate both
-            and learn from every planting.
-          </p>
         </Reveal>
 
-        {/* Four stages on one rule, so the workflow is legible as a sequence
+        {/* Three stages on one rule, so the workflow is legible as a sequence
             before a word of it is read. */}
-        <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
+        <ol className="relative mt-16 grid gap-10 sm:grid-cols-3 sm:gap-8">
           <span
             aria-hidden="true"
-            className="absolute left-0 right-0 top-[9px] hidden h-px bg-gradient-to-r from-leaf/25 via-leaf to-leaf/25 lg:block"
+            className="absolute left-0 right-0 top-[9px] hidden h-px bg-gradient-to-r from-leaf/25 via-leaf to-leaf/25 sm:block"
           />
           {steps.map((step, i) => (
             <Reveal key={step.title} delay={i * 80}>
@@ -115,33 +82,46 @@ export function SolutionSection() {
           ))}
         </ol>
 
-        <div className="mt-20 grid gap-5 md:grid-cols-3">
-          {systems.map((system, i) => (
-            <Reveal key={system.name} delay={i * 90}>
-              <article className="leaf-card flex h-full flex-col rounded-3xl border border-fg-on-paper/10 bg-paper-raised p-8">
-                <p className="font-mono text-[11px] tracking-[0.18em] text-leaf uppercase">
-                  {system.tagline}
-                </p>
-                <h3 className="mt-4 font-display text-3xl font-semibold text-fg-on-paper">
-                  {system.name}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-fg-on-paper-muted">
-                  {system.kind} · in development
-                </p>
-                <ul className="mt-6 space-y-3 border-t border-fg-on-paper/8 pt-6">
-                  {system.capabilities.map((capability) => (
-                    <li
-                      key={capability}
-                      className="flex gap-3 text-sm leading-relaxed text-fg-on-paper-muted"
-                    >
-                      <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-leaf" />
-                      {capability}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ))}
+        <div className="mt-20 grid gap-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <Reveal>
+            <article className="leaf-card flex h-full flex-col rounded-3xl border border-fg-on-paper/10 bg-paper-raised p-8">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-leaf uppercase">
+                Sensors
+              </p>
+              <h3 className="mt-4 font-display text-2xl font-semibold text-fg-on-paper">
+                What Sharabh carries
+              </h3>
+              <ul className="mt-6 space-y-3 border-t border-fg-on-paper/8 pt-6">
+                {sensors.map((sensor) => (
+                  <li key={sensor} className="flex gap-3 text-sm leading-relaxed text-fg-on-paper-muted">
+                    <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-leaf" />
+                    {sensor}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
+
+          <Reveal delay={90}>
+            <article className="leaf-card flex h-full flex-col rounded-3xl border border-fg-on-paper/10 bg-paper-raised p-8">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-leaf uppercase">
+                Extracted features
+              </p>
+              <h3 className="mt-4 font-display text-2xl font-semibold text-fg-on-paper">
+                What every report measures
+              </h3>
+              <ul className="mt-6 flex flex-wrap gap-2 border-t border-fg-on-paper/8 pt-6">
+                {features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="rounded-full border border-leaf/25 bg-leaf-soft px-3.5 py-1.5 text-sm text-fg-on-paper"
+                  >
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
         </div>
       </div>
     </section>
