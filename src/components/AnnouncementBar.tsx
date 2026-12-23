@@ -12,12 +12,12 @@ export function AnnouncementBar({ onDismiss }: AnnouncementBarProps) {
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-leaf animate-pulse-dot" />
         {/* At 375px a full sentence truncates mid-word, so the small screen
             gets a phrase that fits rather than a clipped one. */}
-        <span className="truncate sm:hidden">Incubated at NIT Rourkela</span>
+        <span className="truncate sm:hidden">DPIIT &amp; Startup Odisha recognised</span>
         <span className="hidden truncate md:inline">
-          Now incubated at FTBI, NIT Rourkela · Raising our pre-seed round
+          DPIIT &amp; Startup Odisha recognised · Incubated at FTBI, NIT Rourkela
         </span>
         <span className="hidden truncate sm:inline md:hidden">
-          Incubated at FTBI, NIT Rourkela
+          DPIIT &amp; Startup Odisha recognised startup
         </span>
         <Link
           to="/invest"

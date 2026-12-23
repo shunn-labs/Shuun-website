@@ -4,20 +4,65 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 const traction = [
   {
-    title: "Market research",
-    body: "Identified a fragmented ecosystem of environmental monitoring, robotics and restoration solutions.",
+    title: "Working first-generation product",
+    body: "Above-canopy drone built and flying, with a working OpenDroneMap photogrammetry pipeline. Our Sentinel-2 baseline report and vegetation index are ready for customers. The below-canopy drone and native-species allometric equations are in R&D.",
   },
   {
-    title: "Technology development",
-    body: "Built and successfully flying drone; currently working on autonomous flight. Tested on ODM and satellite software, integrated with a basic reporting dashboard.",
+    title: "Signed letters of intent",
+    body: "Two signed LOIs: the Rourkela Forest Division for trial drone mapping, surveying and forest monitoring, and the NGO SWATI in Kandhamal for a field pilot. A third, with the Nabarangpur Forest Division, is awaiting signature.",
   },
   {
-    title: "Registration & incubation",
-    body: "Registered Shunn Labs Pvt Ltd as a private limited company in Odisha. DPIIT-recognised startup, incubated at FTBI (Foundation for Technology & Business Incubation), NIT Rourkela.",
+    title: "A ~2,000 ha carbon project in discussion",
+    body: "In discussion with the Aadivasi Welfare Foundation on a drone baseline and dMRV for a ~2,000 ha carbon project. At our planned baseline price of ₹6,000–8,000 per hectare, that is worth ₹1.2–1.6 crore in baseline reports if fully converted.",
   },
   {
-    title: "Early customer engagement",
-    body: "Letters of intent from 2 DFOs — Rourkela and Nabarangpur. Active conversations with NGOs and partners — Pahad and Swati — for potential future collaboration.",
+    title: "Grant, recognition & incubation",
+    body: "₹3.5 lakh grant from the Ministry of Electronics & IT (MeitY). Shunn Labs Pvt Ltd is a DPIIT-recognised startup (Clean Tech), incubated at FTBI (Foundation for Technology & Business Incubation), NIT Rourkela, with office space there.",
+  },
+];
+
+const partners = [
+  {
+    name: "Rourkela Forest Division (DFO)",
+    type: "Government",
+    status: "LOI signed",
+    signed: true,
+    scope: "Trial drone mapping, surveying and forest monitoring",
+  },
+  {
+    name: "SWATI, Kandhamal",
+    type: "NGO",
+    status: "LOI signed",
+    signed: true,
+    scope: "Field pilot: drone mapping and plantation monitoring",
+  },
+  {
+    name: "Nabarangpur Forest Division (DFO)",
+    type: "Government",
+    status: "LOI to be signed",
+    signed: false,
+    scope: "Per-tree survey and survival monitoring of plantations",
+  },
+  {
+    name: "Aadivasi Welfare Foundation",
+    type: "NGO",
+    status: "In discussion",
+    signed: false,
+    scope: "~2,000 ha carbon project: drone baseline + dMRV",
+  },
+  {
+    name: "Pahad, Bhubaneswar",
+    type: "NGO",
+    status: "In discussion",
+    signed: false,
+    scope: "Potential pilot on its plantation project",
+  },
+  {
+    name: "SankalpTaru Foundation",
+    type: "NGO (UNCCD-accredited)",
+    status: "Idea validated",
+    signed: false,
+    scope: "Working on a similar approach",
   },
 ];
 
@@ -67,9 +112,9 @@ export function InvestPage() {
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg-on-paper-muted">
               We&apos;re building Sharabh — an autonomous drone and per-tree dMRV
-              platform for the carbon credit market. Two forest divisions have
-              already issued letters of intent. If it looks like a fit, write to
-              us.
+              platform for the carbon credit market. The Rourkela Forest
+              Division and the NGO SWATI have already signed letters of intent.
+              If it looks like a fit, write to us.
             </p>
             <a
               href="mailto:000shuun@gmail.com?subject=Investing%20in%20Shunn%20Labs"
@@ -109,6 +154,43 @@ export function InvestPage() {
               </Reveal>
             ))}
           </ol>
+
+          <Reveal>
+            <h3 className="mt-16 text-xl font-semibold text-fg-on-paper">
+              Partners and pipeline
+            </h3>
+            <ul className="mt-6 overflow-hidden rounded-3xl border border-fg-on-paper/10 bg-paper-raised">
+              {partners.map((partner) => (
+                <li
+                  key={partner.name}
+                  className="grid gap-x-6 gap-y-2 border-t border-fg-on-paper/8 px-6 py-5 first:border-t-0 sm:px-8 md:grid-cols-[minmax(0,1.3fr)_10rem_minmax(0,1.5fr)] md:items-center"
+                >
+                  <div>
+                    <p className="font-semibold text-fg-on-paper">
+                      {partner.name}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] tracking-[0.18em] text-fg-on-paper-muted uppercase">
+                      {partner.type}
+                    </p>
+                  </div>
+                  <p>
+                    <span
+                      className={
+                        partner.signed
+                          ? "inline-flex rounded-full bg-leaf px-3 py-1 text-xs font-semibold whitespace-nowrap text-leaf-ink"
+                          : "inline-flex rounded-full border border-fg-on-paper/15 px-3 py-1 text-xs font-medium whitespace-nowrap text-fg-on-paper-muted"
+                      }
+                    >
+                      {partner.status}
+                    </span>
+                  </p>
+                  <p className="text-sm leading-relaxed text-fg-on-paper-muted">
+                    {partner.scope}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 

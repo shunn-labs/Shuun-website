@@ -5,10 +5,14 @@ import { ArrowRightIcon, PlayIcon } from './icons/Icons'
 const PROOF = [
   { value: 'Per-tree', label: 'species, height, DBH and biomass for every tree' },
   { value: 'CCTS & Verra', label: 'compatible, audit-ready carbon reports' },
-  { value: '2 LOIs', label: 'from DFOs in Rourkela and Nabarangpur' },
+  { value: '2 LOIs', label: 'signed — Rourkela Forest Division and SWATI' },
 ]
 
-const RECOGNITION = ['Incubated at FTBI, NIT Rourkela', 'DPIIT-recognised startup']
+const RECOGNITION = [
+  'DPIIT-recognised startup',
+  'Startup Odisha recognised',
+  'Incubated at FTBI, NIT Rourkela',
+]
 
 const FILM = {
   src: '/videos/shuun-labs-film.mp4',
@@ -38,6 +42,20 @@ export function Hero() {
       <div className="pointer-events-none absolute -top-40 left-1/4 h-[420px] w-[620px] rounded-full bg-leaf-soft blur-[110px]" />
 
       <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
+        {/* Recognition sits above the headline so it is the first thing read,
+            not something found after scrolling past the film. */}
+        <ul aria-label="Recognition" className="mb-7 flex flex-wrap gap-2">
+          {RECOGNITION.map((item) => (
+            <li
+              key={item}
+              className="inline-flex items-center gap-2 rounded-full border border-leaf/30 bg-paper-raised px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wide text-fg-on-paper uppercase"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-leaf" />
+              {item}
+            </li>
+          ))}
+        </ul>
+
         <p className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.18em] text-leaf uppercase">
           <span className="h-1.5 w-1.5 rounded-full bg-leaf animate-pulse-dot" />
           Environment restoration using robotics and AI
@@ -117,17 +135,6 @@ export function Hero() {
           ))}
         </dl>
 
-        <ul
-          aria-label="Recognition"
-          className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tracking-wide text-fg-on-paper-muted uppercase"
-        >
-          {RECOGNITION.map((item) => (
-            <li key={item} className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-leaf" />
-              {item}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )

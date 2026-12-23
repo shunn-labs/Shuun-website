@@ -51,8 +51,8 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-fg-on-paper/8 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[11px] tracking-wide text-fg-on-paper-muted">
-            © {new Date().getFullYear()} Shunn Labs Pvt Ltd · DPIIT-recognised
-            startup · Incubated at FTBI, NIT Rourkela
+            © {new Date().getFullYear()} Shunn Labs Pvt Ltd · DPIIT &amp; Startup
+            Odisha recognised · Incubated at FTBI, NIT Rourkela
           </p>
           <p className="font-mono text-[11px] tracking-wide text-fg-on-paper-muted">
             shunnlabs.com
