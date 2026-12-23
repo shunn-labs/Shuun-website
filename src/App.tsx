@@ -1,4 +1,5 @@
 import { Outlet, Route, Routes } from 'react-router-dom'
+import { AnnouncementBar } from './components/AnnouncementBar'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { ScrollToTop } from './components/ScrollToTop'
@@ -10,6 +11,7 @@ import { NotFoundPage } from './pages/NotFoundPage'
 function SiteLayout() {
   return (
     <>
+      <AnnouncementBar />
       <Header />
       <Outlet />
       <Footer />

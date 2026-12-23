@@ -1,39 +1,38 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CloseIcon } from './icons/Icons'
+import { ArrowRightIcon, CloseIcon } from './icons/Icons'
 
-interface AnnouncementBarProps {
-  onDismiss: () => void
-}
+/** Sits above the header and scrolls away with the page. */
+export function AnnouncementBar() {
+  const [visible, setVisible] = useState(true)
+  if (!visible) return null
 
-export function AnnouncementBar({ onDismiss }: AnnouncementBarProps) {
   return (
-    <div className="flex h-9 items-center justify-center gap-3 border-b border-fg-on-paper/8 bg-paper-dim/90 px-4 backdrop-blur-md">
-      <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] tracking-wide text-fg-on-paper-muted uppercase">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-leaf animate-pulse-dot" />
-        {/* At 375px a full sentence truncates mid-word, so the small screen
-            gets a phrase that fits rather than a clipped one. */}
-        <span className="truncate sm:hidden">DPIIT &amp; Startup Odisha recognised</span>
-        <span className="hidden truncate md:inline">
-          DPIIT &amp; Startup Odisha recognised · Incubated at FTBI, NIT Rourkela
+    <aside
+      aria-label="Announcement"
+      className="relative flex min-h-11 items-center justify-center gap-x-3 bg-forest pr-11 pl-3 text-sm text-white sm:gap-x-5 sm:px-12 sm:text-[0.9375rem]"
+    >
+      <p>
+        <span className="hidden md:inline">
+          2 letters of intent signed: Rourkela Forest Division and SWATI
         </span>
-        <span className="hidden truncate sm:inline md:hidden">
-          DPIIT &amp; Startup Odisha recognised startup
-        </span>
-        <Link
-          to="/invest"
-          className="shrink-0 text-leaf underline decoration-leaf/30 underline-offset-4 transition-colors hover:decoration-leaf"
-        >
-          get in touch
-        </Link>
-      </div>
+        <span className="md:hidden">2 letters of intent signed</span>
+      </p>
+      <Link
+        to="/#contact"
+        className="inline-flex items-center gap-1.5 py-2 whitespace-nowrap text-marigold underline-offset-4 hover:underline"
+      >
+        Get in touch
+        <ArrowRightIcon className="hidden h-4 w-4 sm:block" />
+      </Link>
       <button
         type="button"
-        onClick={onDismiss}
+        onClick={() => setVisible(false)}
         aria-label="Dismiss announcement"
-        className="shrink-0 rounded-full p-1 text-fg-on-paper-muted transition-colors hover:bg-fg-on-paper/5 hover:text-fg-on-paper"
+        className="absolute right-1 grid h-11 w-11 place-items-center text-white/75 hover:text-white"
       >
-        <CloseIcon className="h-3.5 w-3.5" />
+        <CloseIcon className="h-4 w-4" />
       </button>
-    </div>
+    </aside>
   )
 }

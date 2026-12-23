@@ -1,12 +1,12 @@
 export interface NavItem {
   label: string
-  href: string
+  to: string
 }
 
 export const navItems: NavItem[] = [
-  { label: 'Problem', href: '#problem' },
-  { label: 'Solution', href: '#solution' },
-  { label: 'Offerings', href: '#offerings' },
-  { label: 'Our team', href: '#team' },
-  { label: 'Contact us', href: '#contact' },
+  { label: 'Problem', to: '/#problem' },
+  { label: 'Solution', to: '/#solution' },
+  { label: 'Offerings', to: '/#offerings' },
+  { label: 'Our team', to: '/#team' },
+  { label: 'Contact us', to: '/#contact' },
 ]

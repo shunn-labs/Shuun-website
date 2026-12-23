@@ -17,16 +17,17 @@ Scripts: `npm run dev` · `npm run build` (typechecks first) · `npm run lint`
 | Path | What it is |
 | --- | --- |
 | `/` | Landing page — problem, solution, offerings, team, contact |
-| `/invest` | Investor page — traction, business plan, demo video |
+| `/invest` | Investor page — traction, business plan, early footage |
+| `/apps` | Staff sign-in; linked from the footer only |
 
 ## Layout
 
 ```
-public/         logo, icons, videos, team photos
+public/         logo, icons, videos, photos (sources in the footer credits), team photos
 src/
   components/   page sections, header, footer, shared icons
   data/         nav links and team members
-  hooks/        document title, scroll lock, reveal-on-scroll
+  hooks/        document title, scroll lock
   pages/        Landing, Invest, 404
 ```
 

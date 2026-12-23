@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Photo } from "../components/Photo";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 /** Catch-all for unknown paths. */
@@ -6,23 +7,23 @@ export function NotFoundPage() {
   useDocumentTitle("Page not found — Shunn Labs");
 
   return (
-    <div className="grid min-h-svh place-items-center bg-paper px-5">
-      <div className="max-w-md text-center">
-        <p className="font-display text-6xl font-semibold text-leaf">404</p>
-        <h1 className="mt-4 text-2xl font-semibold text-fg-on-paper">
-          Page not found
-        </h1>
-        <p className="mt-3 text-sm leading-relaxed text-fg-on-paper-muted">
+    <main className="relative grid min-h-svh place-items-center bg-forest px-5 text-white">
+      <Photo
+          name="eroded-soil"
+          eager
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
+        />
+      <div className="relative max-w-lg text-center">
+        <p className="figure">404</p>
+        <h1 className="title-2 mt-8">Page not found</h1>
+        <p className="mt-3 text-lg">
           That URL doesn't exist. It may have moved, or the link may be out of
           date.
         </p>
-        <Link
-          to="/"
-          className="mt-7 inline-block rounded-full bg-leaf px-5 py-2.5 text-sm font-semibold text-leaf-ink transition-colors hover:bg-leaf-strong"
-        >
+        <Link to="/" className="btn btn-marigold mt-7">
           Back to home
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

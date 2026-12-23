@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Reveal } from "../components/Reveal";
 import { ArrowRightIcon } from "../components/icons/Icons";
 import {
   USERINFO_URL,
@@ -7,6 +6,7 @@ import {
   signInUrl,
   signOutUrl,
 } from "../data/apps";
+import { Photo } from "../components/Photo";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 type Session =
@@ -43,78 +43,68 @@ export function AppsPage() {
   }, []);
 
   return (
-    <main className="min-h-svh bg-paper pt-32 pb-24 sm:pt-40 sm:pb-32">
-      <div className="mx-auto max-w-6xl px-5 lg:px-8">
-        <Reveal>
-          <p className="font-mono text-[11px] tracking-[0.18em] text-leaf uppercase">
-            Team access
-          </p>
-          <h1 className="mt-5 max-w-3xl text-[clamp(2.25rem,5vw,3.75rem)] font-semibold text-fg-on-paper">
-            Shunn Labs apps
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg-on-paper-muted">
+    <main>
+      <section className="bleed panel relative bg-forest text-white">
+        <Photo
+          name="canopy"
+          eager
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-r from-forest/95 via-forest/65 to-forest/20"
+        />
+        <div className="wrap relative pt-28 pb-20">
+          <h1 className="title-1">Shunn Labs apps</h1>
+          <p className="mt-5 max-w-xl text-lg leading-normal">
             One Google sign-in opens every internal tool. Access is limited to
             approved accounts.
           </p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            {session.state === "loading" && (
-              <p className="text-sm text-fg-on-paper-muted">
-                Checking sign-in…
-              </p>
-            )}
+          <div
+            className="mt-8 flex min-h-12 flex-wrap items-center gap-4"
+            aria-live="polite"
+          >
+            {session.state === "loading" && <p>Checking sign-in…</p>}
             {session.state === "signed-out" && (
-              <a
-                href={signInUrl(here)}
-                className="group inline-flex items-center gap-2 rounded-full bg-leaf px-7 py-3.5 text-sm font-semibold text-leaf-ink transition-colors hover:bg-leaf-strong"
-              >
+              <a href={signInUrl(here)} className="btn btn-marigold">
                 Sign in with Google
-                <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRightIcon className="h-5 w-5" />
               </a>
             )}
             {session.state === "signed-in" && (
               <>
-                <p className="text-sm text-fg-on-paper">
+                <p>
                   Signed in as{" "}
                   <span className="font-semibold">{session.email}</span>
                 </p>
-                <a
-                  href={signOutUrl(here)}
-                  className="rounded-full border border-fg-on-paper/15 px-4 py-2 text-sm font-medium text-fg-on-paper-muted transition-colors hover:text-fg-on-paper"
-                >
+                <a href={signOutUrl(here)} className="btn btn-line">
                   Sign out
                 </a>
               </>
             )}
           </div>
-        </Reveal>
+        </div>
+      </section>
 
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2">
-          {internalApps.map((app) => (
-            <li key={app.url}>
-              <Reveal>
-                <a
-                  href={
-                    session.state === "signed-in" ? app.url : signInUrl(app.url)
-                  }
-                  className="group block h-full rounded-3xl border border-fg-on-paper/10 bg-paper p-7 transition-colors hover:border-leaf"
-                >
-                  <h2 className="flex items-center justify-between text-xl font-semibold text-fg-on-paper">
-                    {app.name}
-                    <ArrowRightIcon className="h-5 w-5 text-leaf transition-transform group-hover:translate-x-0.5" />
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-fg-on-paper-muted">
-                    {app.description}
-                  </p>
-                  <p className="mt-5 font-mono text-[11px] tracking-wide text-leaf">
-                    {new URL(app.url).host}
-                  </p>
-                </a>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="wrap grid py-14 lg:py-20 gap-4 lg:gap-6 md:grid-cols-2">
+        {internalApps.map((app) => (
+          <li key={app.url}>
+            <a
+              href={session.state === "signed-in" ? app.url : signInUrl(app.url)}
+              className="group panel block h-full bg-card p-7 sm:p-10"
+            >
+              <h2 className="title-3 flex items-center justify-between gap-4 group-hover:text-moss">
+                {app.name}
+                <ArrowRightIcon className="h-6 w-6 shrink-0 text-moss" />
+              </h2>
+              <p className="mt-3 text-muted">{app.description}</p>
+              <p className="mt-3 text-moss underline-offset-4 group-hover:underline">
+                {new URL(app.url).host}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }
