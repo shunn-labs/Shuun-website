@@ -106,7 +106,7 @@ export function PlotSample() {
           simulated plot and see how many trees survived.
         </p>
         <div aria-live="polite" className="mt-8">
-          <p className="figure text-moss lg:text-[clamp(5rem,9vw,8.5rem)]">{share(counted)}%</p>
+          <p className="figure text-moss lg:text-[clamp(4.5rem,6.5vw,6rem)]">{share(counted)}%</p>
           <p className="mt-4 text-lg">
             {all
               ? `survived. All ${trees.length} trees counted, so there is only one answer.`

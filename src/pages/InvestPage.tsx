@@ -5,22 +5,22 @@ const traction = [
   {
     figure: "Flying",
     title: "Working first-generation prototype",
-    body: "Above-canopy drone built and flying, with a working OpenDroneMap photogrammetry pipeline. Our Sentinel-2 baseline report and vegetation index are ready for customers. The below-canopy drone and native-species allometric equations are still being developed.",
+    body: "Above-canopy drone flying, with a working photogrammetry pipeline. Our satellite baseline report is ready for customers. The below-canopy drone and native-species carbon equations are still being developed.",
   },
   {
     figure: "2 LOIs",
     title: "Signed letters of intent",
-    body: "Two signed LOIs: the Rourkela Forest Division for trial drone mapping, surveying and forest monitoring, and the NGO SWATI in Kandhamal for a field pilot. A third, with the Nabarangpur Forest Division, is awaiting signature.",
+    body: "Signed with the Rourkela Forest Division and the NGO SWATI. A third, with the Nabarangpur Forest Division, is awaiting signature.",
   },
   {
     figure: "~2,000 ha",
     title: "A ~2,000 ha carbon project in discussion",
-    body: "In discussion with the Aadivasi Welfare Foundation on a drone baseline and dMRV for a ~2,000 ha carbon project. At our planned baseline price of ₹6,000–8,000 per hectare, that is worth ₹1.2–1.6 crore in baseline reports if fully converted.",
+    body: "With the Aadivasi Welfare Foundation. Worth ₹1.2–1.6 crore in baseline reports if fully converted, at our planned ₹6,000–8,000 per hectare.",
   },
   {
     figure: "MeitY grant",
     title: "Grant, recognition & incubation",
-    body: "Grant from the Ministry of Electronics & IT (MeitY). Shunn Labs Pvt Ltd is a DPIIT-recognised startup (Clean Tech), incubated at FTBI (Foundation for Technology & Business Incubation), NIT Rourkela, with office space there.",
+    body: "Grant from the Ministry of Electronics & IT (MeitY). DPIIT-recognised startup, incubated at FTBI, NIT Rourkela.",
   },
 ];
 
@@ -144,9 +144,7 @@ export function InvestPage() {
           <h1 className="title-1 mt-5">Invest in Shunn Labs</h1>
           <p className="mt-7 max-w-xl text-lg text-muted">
             We&apos;re building Sharabh — an autonomous drone and per-tree
-            measurement, reporting and verification (dMRV) platform for the carbon credit market. The Rourkela Forest Division
-            and the NGO SWATI have already signed letters of intent. If it looks
-            like a fit, write to us.
+            measurement, reporting and verification (dMRV) platform for the carbon credit market.
           </p>
           <a
             href="mailto:contact@shunnlabs.com?subject=Investing%20in%20Shunn%20Labs"
@@ -277,6 +275,24 @@ export function InvestPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="bleed panel bg-forest text-white">
+        <div className="wrap flex flex-col items-start gap-8 py-14 lg:flex-row lg:items-center lg:justify-between lg:py-20">
+          <div>
+            <h2 className="title-2">Interested in our pre-seed round?</h2>
+            <p className="mt-5 max-w-xl text-lg text-white/85">
+              Write to us and we&apos;ll set up a conversation with the team.
+            </p>
+          </div>
+          <a
+            href="mailto:contact@shunnlabs.com?subject=Investing%20in%20Shunn%20Labs"
+            className="btn btn-marigold min-h-14 shrink-0 text-lg"
+          >
+            Talk to us
+            <ArrowRightIcon className="h-5 w-5" />
+          </a>
+        </div>
       </section>
     </main>
   );

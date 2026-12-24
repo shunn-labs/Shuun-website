@@ -22,6 +22,10 @@ const audiences = [
 
 export function OfferingsSection() {
   const [active, setActive] = useState(0)
+  // Small screens: any number can be open, so opening one never moves another.
+  const [opened, setOpened] = useState([0])
+  const toggle = (i: number) =>
+    setOpened((now) => (now.includes(i) ? now.filter((n) => n !== i) : [...now, i]))
 
   return (
     <section id="offerings" className="band">
@@ -30,17 +34,17 @@ export function OfferingsSection() {
           Per-tree data, delivered once or across the full project cycle.
         </h2>
         <p className="text-lg text-muted">
-          The services we&apos;re building for carbon project developers, government forest
-          departments and NGO / CSR plantation programmes.
+          The services we&apos;re building, by type of customer.
         </p>
       </div>
 
-      {/* Point at who you are; click, tap and keyboard focus work too. On small screens every answer is simply open. */}
+      {/* Point at who you are; click, tap and keyboard focus work too. On small screens each one opens on tap. */}
       <ul className="wrap relative mt-14 lg:mt-20 lg:min-h-[25rem]">
         {audiences.map((a, i) => {
           const chosen = i === active
+          const open = opened.includes(i)
           return (
-            <li key={a.who} className="border-t border-line py-7 lg:w-[46%] lg:py-0">
+            <li key={a.who} className="border-t border-line lg:w-[46%]">
               <h3>
                 <button
                   type="button"
@@ -61,12 +65,32 @@ export function OfferingsSection() {
                   />
                   {a.who}
                 </button>
-                <span className="title-3 lg:hidden">{a.who}</span>
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`offer-${i}`}
+                  onClick={() => toggle(i)}
+                  className="title-3 flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left lg:hidden"
+                >
+                  {a.who}
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className={`h-6 w-6 shrink-0 text-moss transition-transform ${open ? 'rotate-180' : ''}`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
               </h3>
               <div
                 id={`offer-${i}`}
-                className={`mt-5 grid gap-6 lg:absolute lg:inset-y-0 lg:right-[clamp(1.25rem,3.5vw,3rem)] lg:mt-0 lg:w-[46%] lg:content-center lg:gap-9 ${
-                  chosen ? '' : 'lg:hidden'
+                className={`gap-6 pb-7 lg:absolute lg:inset-y-0 lg:right-[clamp(1.25rem,3.5vw,3rem)] lg:w-[46%] lg:content-center lg:gap-9 lg:pb-0 ${open ? 'grid' : 'hidden'} ${
+                  chosen ? 'lg:grid' : 'lg:hidden'
                 }`}
               >
                 <div>

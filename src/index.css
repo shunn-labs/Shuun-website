@@ -72,27 +72,28 @@
   }
 
   .band {
-    padding-block: clamp(4rem, 7vw, 6.5rem);
+    padding-block: clamp(3.25rem, 5.5vw, 5rem);
   }
 
+  /* Clip, not hidden: a hidden box can still be scrolled by find-in-page. */
   .panel {
-    overflow: hidden;
+    overflow: clip;
     border-radius: clamp(1.5rem, 2.8vw, 2.5rem);
   }
 
   .title-1 {
-    font-size: clamp(2.625rem, 6.4vw, 6rem);
+    font-size: clamp(2.375rem, 5vw, 4.5rem);
     line-height: 0.98;
     letter-spacing: -0.045em;
   }
 
   .title-2 {
-    font-size: clamp(2.125rem, 4.6vw, 4.125rem);
+    font-size: clamp(1.75rem, 3.2vw, 2.875rem);
     letter-spacing: -0.04em;
   }
 
   .title-3 {
-    font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
     line-height: 1.14;
     letter-spacing: -0.025em;
   }
@@ -229,12 +230,12 @@
     }
     /* Zero opens out: soil, then seedling, then forest, inside one circle. */
     .zero {
-      height: 170svh;
+      height: 145svh;
       view-timeline: --zero;
     }
     @media (min-width: 64rem) {
       .zero {
-        height: 200svh;
+        height: 160svh;
       }
     }
     .zero-stage {

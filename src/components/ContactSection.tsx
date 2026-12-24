@@ -1,12 +1,6 @@
 import { ArrowRightIcon } from './icons/Icons'
 import { Photo } from './Photo'
 
-const audiences = [
-  'Carbon project developers',
-  'Government forest departments (CAMPA)',
-  'NGO / CSR plantation programmes',
-]
-
 export function ContactSection() {
   return (
     <section id="contact" className="bleed panel bg-forest text-white">
@@ -21,14 +15,6 @@ export function ContactSection() {
             contact@shunnlabs.com
             <ArrowRightIcon className="h-5 w-5" />
           </a>
-          <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-2 text-white/85">
-            {audiences.map((audience) => (
-              <li key={audience} className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-marigold" />
-                {audience}
-              </li>
-            ))}
-          </ul>
         </div>
         <Photo
           name="canopy"

@@ -13,10 +13,10 @@ export function LandingPage() {
   return (
     <main>
       <Hero />
-      <ZeroSection />
       <ProblemSection />
       <SolutionSection />
       <OfferingsSection />
+      <ZeroSection />
       <TeamSection />
       <ContactSection />
     </main>

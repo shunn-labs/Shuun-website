@@ -9,12 +9,6 @@ const RECOGNITION = [
   { name: 'NIT Rourkela', status: 'incubated' },
 ]
 
-const PROOF = [
-  { value: 'Per-tree', label: 'Built to measure species, height, trunk width and biomass' },
-  { value: 'CCTS & Verra', label: 'India’s carbon market and the global standard we are building for' },
-  { value: '2 letters of intent', label: 'Signed with Rourkela Forest Division and the NGO SWATI' },
-]
-
 export function Hero() {
   return (
     <section id="top">
@@ -61,8 +55,7 @@ export function Hero() {
           <div className="mt-6 grid gap-x-12 gap-y-6 sm:mt-8 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <p className="max-w-2xl text-white/90 sm:text-lg lg:text-xl">
               We&apos;re building Sharabh, an autonomous drone to turn any plot into a verifiable
-              carbon report: affordable, accurate digital measurement, reporting and verification
-              (dMRV) for carbon projects, forest departments and plantation programmes.
+              carbon report.
             </p>
             <div className="flex flex-wrap gap-2 sm:gap-3">
               <Link to="/#solution" className="btn btn-marigold max-sm:px-4">
@@ -76,15 +69,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      <dl className="wrap grid gap-8 py-12 sm:grid-cols-3 sm:gap-0 lg:py-14">
-        {PROOF.map((item, i) => (
-          <div key={item.value} className={i ? 'sm:border-l sm:border-line sm:pl-8' : 'sm:pr-8'}>
-            <dt className="title-3">{item.value}</dt>
-            <dd className="mt-1.5 max-w-64 text-muted">{item.label}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   )
 }
