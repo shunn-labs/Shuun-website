@@ -1,5 +1,4 @@
 import { ContactSection } from '../components/ContactSection'
-import { FilmSection } from '../components/FilmSection'
 import { Hero } from '../components/Hero'
 import { OfferingsSection } from '../components/OfferingsSection'
 import { ProblemSection } from '../components/ProblemSection'
@@ -17,7 +16,6 @@ export function LandingPage() {
       <ZeroSection />
       <ProblemSection />
       <SolutionSection />
-      <FilmSection />
       <OfferingsSection />
       <TeamSection />
       <ContactSection />

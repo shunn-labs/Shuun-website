@@ -14,8 +14,8 @@ const problems = [
     body: 'Area-based satellite monitoring becomes noisy and unreliable for small or scattered plantations, with poor correlation to actual ground-level biomass.',
   },
   {
-    title: 'India’s missing ARR methodology',
-    body: 'India’s Carbon Credit Trading Scheme (CCTS) currently has only 8 approved offset methodologies, with mangrove ARR as the sole forestry option.',
+    title: 'India’s new rules need tree data',
+    body: 'Since September 2025, India’s Carbon Credit Trading Scheme (CCTS) has a tree-planting methodology for all non-wetland land (BM FR05.002). Projects using it have to show how much their tree biomass has grown.',
   },
   {
     title: 'Ground surveys can’t keep up',

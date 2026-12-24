@@ -18,9 +18,9 @@ const traction = [
     body: "In discussion with the Aadivasi Welfare Foundation on a drone baseline and dMRV for a ~2,000 ha carbon project. At our planned baseline price of ₹6,000–8,000 per hectare, that is worth ₹1.2–1.6 crore in baseline reports if fully converted.",
   },
   {
-    figure: "₹3.5 lakh",
+    figure: "MeitY grant",
     title: "Grant, recognition & incubation",
-    body: "₹3.5 lakh grant from the Ministry of Electronics & IT (MeitY). Shunn Labs Pvt Ltd is a DPIIT-recognised startup (Clean Tech), incubated at FTBI (Foundation for Technology & Business Incubation), NIT Rourkela, with office space there.",
+    body: "Grant from the Ministry of Electronics & IT (MeitY). Shunn Labs Pvt Ltd is a DPIIT-recognised startup (Clean Tech), incubated at FTBI (Foundation for Technology & Business Incubation), NIT Rourkela, with office space there.",
   },
 ];
 
@@ -100,6 +100,17 @@ const phases: Phase[] = [
       "Work with NGOs and CSR projects.",
       "Provide tree count, survival and species data.",
       "Goal: 5–10 paying customers to prove product–market fit.",
+    ],
+  },
+  {
+    title: "Scale pilots & raise seed",
+    from: 6,
+    to: 12,
+    when: "Months 6–12",
+    points: [
+      "Turn pilots into paid contracts.",
+      "Use field data to improve per-tree accuracy.",
+      "Raise the seed round.",
     ],
   },
   {
@@ -206,9 +217,9 @@ export function InvestPage() {
       <section className="wrap band">
         <h2 className="title-2">From prototype to platform.</h2>
 
-        {/* Bars sit on a real month scale, so the overlap and the gap before
-            R&D are visible rather than described. */}
-        <div aria-hidden="true" className="mt-12 hidden md:block">
+        {/* Bars sit on a real month scale, so the overlap between
+            phases is visible rather than described. */}
+        <div aria-hidden="true" className="mt-12 hidden lg:block">
           <div className="relative space-y-2 py-4">
             {TICKS.map((month) => (
               <span
@@ -253,7 +264,7 @@ export function InvestPage() {
           </div>
         </div>
 
-        <ol className="mt-10 grid gap-10 md:grid-cols-3 lg:gap-12">
+        <ol className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {phases.map((phase) => (
             <li key={phase.title}>
               <h3 className="title-3">{phase.title}</h3>
@@ -266,32 +277,6 @@ export function InvestPage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className="bleed panel bg-forest text-white">
-        <div className="wrap band">
-          <div className="grid items-center gap-x-14 gap-y-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
-          <div>
-            <h2 className="title-2">Early steps.</h2>
-            <p className="mt-5 text-lg leading-normal text-white/80">
-              Early footage from our work so far: drone flights, a vision model
-              tested on leaf images, sensors and a first dashboard. None of it
-              is the finished system — Sharabh is still being built.
-            </p>
-          </div>
-          <video
-            className="aspect-video w-full rounded-2xl bg-black"
-            controls
-            playsInline
-            preload="metadata"
-            poster="/videos/early-steps-poster.jpg"
-          >
-            <source src="/videos/early-steps.mp4" type="video/mp4" />
-            Your browser can&apos;t play this video.{" "}
-            <a href="/videos/early-steps.mp4">Download it instead.</a>
-          </video>
-          </div>
-        </div>
       </section>
     </main>
   );

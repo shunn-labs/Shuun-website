@@ -17,7 +17,7 @@ Scripts: `npm run dev` · `npm run build` (typechecks first) · `npm run lint`
 | Path | What it is |
 | --- | --- |
 | `/` | Landing page — problem, solution, offerings, team, contact |
-| `/invest` | Investor page — traction, business plan, early footage |
+| `/invest` | Investor page — traction, partners, roadmap |
 | `/apps` | Staff sign-in; linked from the footer only |
 
 ## Layout

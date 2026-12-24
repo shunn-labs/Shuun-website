@@ -2,7 +2,12 @@ import { Link } from 'react-router-dom'
 import { ArrowRightIcon } from './icons/Icons'
 import { HeroFlight } from './HeroFlight'
 
-const RECOGNITION = ['DPIIT', 'Startup Odisha']
+const RECOGNITION = [
+  { name: 'DPIIT', status: 'recognised' },
+  { name: 'Startup Odisha', status: 'recognised' },
+  { name: 'MeitY', status: 'grant received' },
+  { name: 'NIT Rourkela', status: 'incubated' },
+]
 
 const PROOF = [
   { value: 'Per-tree', label: 'Built to measure species, height, trunk width and biomass' },
@@ -20,10 +25,10 @@ export function Hero() {
           <ul
             data-hero-text
             aria-label="Recognition"
-            className="mb-5 flex w-fit divide-x divide-line rounded-2xl bg-card py-3.5 text-ink lg:mb-8"
+            className="mb-5 grid w-fit grid-cols-[auto_auto] gap-y-3 rounded-2xl bg-card py-3.5 text-ink lg:grid-cols-[repeat(4,auto)] lg:mb-8"
           >
-            {RECOGNITION.map((name) => (
-              <li key={name} className="flex items-center gap-2 px-2.5 sm:gap-3 sm:px-5">
+            {RECOGNITION.map(({ name, status }) => (
+              <li key={name} className="flex items-center gap-2 border-line px-2.5 even:border-l sm:gap-3 sm:px-5 lg:not-first:border-l">
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-marigold max-[22rem]:hidden sm:h-9 sm:w-9">
                   <svg
                     viewBox="0 0 24 24"
@@ -40,7 +45,7 @@ export function Hero() {
                 </span>
                 <span className="leading-tight whitespace-nowrap">
                   <span className="block font-medium sm:text-lg sm:leading-tight">{name}</span>{' '}
-                  <span className="block text-[0.9375rem] text-muted">recognised</span>
+                  <span className="block text-[0.9375rem] text-muted">{status}</span>
                 </span>
               </li>
             ))}

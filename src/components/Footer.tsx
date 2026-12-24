@@ -6,10 +6,6 @@ const links = [...navItems, { label: 'Apps', to: '/apps' }, { label: 'Invest in 
 /** Attribution these Creative Commons licences require. Photos were cropped and resized. */
 const credits = [
   {
-    text: 'Plantation hills: Jens Lallensack, CC BY 4.0',
-    href: 'https://commons.wikimedia.org/wiki/File:Coffee_and_Eucalyptus_plantations_Esp%C3%ADrito_Santo.jpg',
-  },
-  {
     text: 'Eroded soil: Thamizhpparithi Maari, CC BY-SA 3.0',
     href: 'https://commons.wikimedia.org/wiki/File:%22Soil_Erosion_in_Salem%22.jpg',
   },

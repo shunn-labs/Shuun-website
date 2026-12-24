@@ -35,7 +35,7 @@ export function OfferingsSection() {
         </p>
       </div>
 
-      {/* Pick who you are. On small screens every answer is simply open. */}
+      {/* Point at who you are; click, tap and keyboard focus work too. On small screens every answer is simply open. */}
       <ul className="wrap relative mt-14 lg:mt-20 lg:min-h-[25rem]">
         {audiences.map((a, i) => {
           const chosen = i === active
@@ -46,6 +46,8 @@ export function OfferingsSection() {
                   type="button"
                   aria-expanded={chosen}
                   aria-controls={`offer-${i}`}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
                   onClick={() => setActive(i)}
                   className={`title-3 group hidden w-full cursor-pointer items-center gap-5 py-8 text-left transition-colors lg:flex ${
                     chosen ? 'text-ink' : 'text-muted hover:text-ink'
