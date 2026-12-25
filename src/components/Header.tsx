@@ -70,6 +70,9 @@ export function Header() {
               ))}
             </ul>
           </nav>
+          <Link to="/apps" className="nav-link flex h-full items-center">
+            Apps
+          </Link>
           <Link to="/invest" className="btn btn-forest min-h-11">
             Invest in us
           </Link>
@@ -100,6 +103,11 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li className="border-b border-line">
+              <Link to="/apps" onClick={close} className="title-3 block py-4">
+                Apps
+              </Link>
+            </li>
           </ul>
           <Link to="/invest" onClick={close} className="btn btn-forest mt-8 w-full">
             Invest in us
