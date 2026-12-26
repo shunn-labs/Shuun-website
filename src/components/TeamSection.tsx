@@ -47,7 +47,7 @@ export function TeamSection() {
     <section id="team">
       <div className="wrap band">
         <h2 className="title-2 rise">The people building it.</h2>
-        <ul className="people mt-12 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
+        <ul className="people mt-12 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
           {team.map((member) => (
             <li key={member.name}>
               <Portrait member={member} />
